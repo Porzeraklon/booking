@@ -1,0 +1,279 @@
+/* =========================================
+   1. RESET I USTAWIENIA OGÓLNE
+   ========================================= */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================================
+   2. NAGŁÓWEK (HEADER)
+   ========================================= */
+header {
+    background-color: #003580;
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* =========================================
+   3. SEKCJA WYSZUKIWANIA
+   ========================================= */
+#search-section {
+    background-color: #ffb700;
+    padding: 4px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+#search-form {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    background: white;
+    padding: 6px 12px;
+    border-radius: 2px;
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    outline: none;
+    padding: 5px 0;
+    background: transparent;
+}
+
+.btn-primary {
+    background-color: #0071c2;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 24px;
+    cursor: pointer;
+    border-radius: 2px;
+    min-height: 54px;
+}
+
+.btn-primary:hover {
+    background-color: #005999;
+}
+
+/* =========================================
+   4. LISTA OFERT
+   ========================================= */
+.offer-card {
+    background: white;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    min-height: 260px;
+    height: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.offer-img {
+    width: 240px;
+    object-fit: cover;
+}
+
+.offer-details {
+    padding: 20px;
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.offer-details h2 {
+    margin: 0 0 10px 0;
+    color: #0071c2;
+    font-size: 22px;
+}
+
+.offer-details p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.price-section {
+    text-align: right;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.price-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.offer-map {
+    flex: 1.5;
+    min-width: 250px;
+    background: #eee;
+    border-left: 1px solid #ddd;
+}
+
+/* =========================================
+   5. MODAL (OKNO REZERWACJI)
+   ========================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    width: 500px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+#reservation-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+#reservation-form input,
+#reservation-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.phone-group {
+    display: flex;
+    gap: 10px;
+}
+
+.summary-box {
+    background: #ebf3ff;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 4px;
+    text-align: right;
+    font-size: 16px;
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+}
+
+/* =========================================
+   6. RESPONSYWNOŚĆ (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    #search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primary {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .offer-card {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .offer-img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .offer-map {
+        min-height: 250px;
+    }
+
+    .modal-content {
+        width: 90%;
+        margin: 0 10px;
+    }
+}

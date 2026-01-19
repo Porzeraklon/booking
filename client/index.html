@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Rezerwacji</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Znajdź swój nocleg</h1>
+        </div>
+    </header>
+
+    <section id="search-section">
+        <div class="container">
+            <form id="search-form">
+                <div class="form-group icon-box">
+                    <label>Dokąd się wybierasz?</label>
+                    <select id="destination" required>
+                        <option value="" disabled selected>Wybierz miasto...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data zameldowania</label>
+                    <input type="date" id="check-in" required>
+                </div>
+                <div class="form-group">
+                    <label>Data wymeldowania</label>
+                    <input type="date" id="check-out" required>
+                </div>
+                <div class="form-group">
+                    <label>Dorośli</label>
+                    <input type="number" id="guests-adults" min="1" max="5" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label>Dzieci</label>
+                    <input type="number" id="guests-children" min="0" max="5" value="0">
+                </div>
+                <button type="submit" class="btn-primary">Szukaj</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="results-section">
+        <div class="container" id="offers-container">
+        </div>
+    </section>
+
+    <div id="reservation-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Rezerwacja: <span id="res-hotel-name">Obiekt</span></h2>
+            <p>Wypełnij dane, aby potwierdzić rezerwację.</p>
+
+            <form id="reservation-form">
+                <input type="hidden" id="res-accommodation-id">
+
+                <div class="form-row">
+                    <div class="half-width">
+                        <label>Imię *</label>
+                        <input type="text" id="res-name" required>
+                    </div>
+                    <div class="half-width">
+                        <label>Nazwisko *</label>
+                        <input type="text" id="res-lastname" required>
+                    </div>
+                </div>
+
+                <label>Adres e-mail *</label>
+                <input type="email" id="res-email" required>
+                <small>Na ten adres zostanie wysłane potwierdzenie</small>
+
+                <label>Numer telefonu *</label>
+                <div class="phone-group">
+                    <select style="width: 80px;">
+                        <option>PL +48</option>
+                    </select>
+                    <input type="tel" id="res-phone" required>
+                </div>
+
+                <label>Kraj/region *</label>
+                <select id="res-country" required>
+                    <option value="Polska">Polska</option>
+                    <option value="Inny">Inny</option>
+                </select>
+
+                <div class="summary-box">
+                    <p>Cena za noc: <strong id="res-price">0</strong> PLN</p>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Zarezerwuj</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+
+</html>
